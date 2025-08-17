@@ -1,0 +1,34 @@
+{
+  "name": "shared-database-map",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": true,
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "migration:create": "npm run typeorm migration:create -- -d src/databases/administration/data-source.ts -n MigrationName",
+    "migration:admin:generate": "typeorm-ts-node-commonjs migration:generate src/databases/administration/migrations/CreateAdminEntities -d src/databases/administration/data-source.ts",
+    "migration:admin:run": "typeorm-ts-node-commonjs migration:run -d src/databases/administration/data-source.ts",
+    "migration:admin:revert": "typeorm-ts-node-commonjs migration:revert -d src/databases/administration/data-source.ts",
+    "migration:common:create": "npm run typeorm migration:create -- -d src/databases/common/data-source.ts -n MigrationName",
+    "migration:common:generate": "npm run typeorm migration:generate -- -d src/databases/common/data-source.ts -n MigrationName",
+    "migration:common:run": "ts-node src/databases/common/migrate.ts",
+    "migration:common:revert": "ts-node src/databases/common/revert.ts",
+    "typeorm": "typeorm-ts-node-commonjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "pg": "^8.16.3",
+    "typeorm": "^0.3.25"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}

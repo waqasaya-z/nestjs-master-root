@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "es2019",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "shared-database-map/*": ["packages/shared-database-map/src/*"],
+      "shared-database-map": ["packages/shared-database-map/src/index.ts"]
+    }
+  }
+}

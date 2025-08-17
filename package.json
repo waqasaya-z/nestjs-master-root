@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "build:shared": "npm run build -w shared-database-map",
+    "build:admin": "npm run build -w nestjs-master-admin",
+    "build:public": "npm run build -w nestjs-master-public",
+    "build:all": "npm run build:shared && npm run build:admin && npm run build:public",
+    "dev:admin": "npm run start:dev -w nestjs-master-admin",
+    "dev:public": "npm run start:dev -w nestjs-master-public",
+    "migration:admin:generate": "npm run migration:admin:generate -w shared-database-map",
+    "migration:admin:run": "npm run migration:admin:run -w shared-database-map",
+    "migration:admin:revert": "npm run migration:admin:revert -w shared-database-map",
+    "migration:common:run": "npm run migration:common:run -w shared-database-map",
+    "migration:common:revert": "npm run migration:common:revert -w shared-database-map",
+    "migration:common:generate": "npm run migration:common:generate -w shared-database-map"
+  }
+}
